@@ -9,6 +9,10 @@ The section of a version becomes the top of its GitHub release notes, so add one
 
 ## [Unreleased]
 
+### Security
+
+- serde_json 1.0.154 → 1.0.157 in the Rust tray (RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659): a reply from the server nested very deep is refused instead of overflowing the stack.
+
 ## [2.5.1] - 2026-12-03
 
 ### Changed
