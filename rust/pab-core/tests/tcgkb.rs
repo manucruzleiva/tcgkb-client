@@ -225,3 +225,13 @@ fn connect_refresh_disconnect() {
     assert!(conn.connect("pc", &mut |_| {}, &mut no_delay).is_err() && !conn.is_connected() && server.count("/api/device/revoke") == revokes + 1,
             "connect half done: nothing saved, grant revoked");
 }
+
+#[test]
+fn deeply_nested_reply_is_refused_without_crashing() {
+    let deep = format!("{}1{}", "{\"a\":".repeat(100_000), "}".repeat(100_000));
+    assert!(serde_json::from_str::<serde_json::Value>(&deep).is_err());
+    let server = Fake::new();
+    let body = deep.clone();
+    server.set(move |_| reply(200, &body));
+    assert!(server.api().get_accounts("a1").is_err());
+}
